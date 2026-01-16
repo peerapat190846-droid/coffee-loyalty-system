@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>เข้าสู่ระบบสะสมแสตมป์</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="login">
+      <h1>เข้าสู่ระบบ</h1>
+      <p>กรุณากรอกเบอร์มือถือเพื่อสะสมแสตมป์</p>
+
+      <input
+        type="tel"
+        id="phone"
+        placeholder="กรอกเบอร์มือถือ"
+        maxlength="10"
+      />
+
+      <button id="loginBtn">ยืนยัน</button>
+    </section>
+
+    <script>
+      const loginBtn = document.getElementById("loginBtn");
+      const phoneInput = document.getElementById("phone");
+
+      // ✅ ถ้าเคยล็อกอินแล้ว → ข้ามไปหน้าแสตมป์
+      const savedPhone = localStorage.getItem("currentPhone");
+      if (savedPhone) {
+        window.location.href = "stamp.html";
+      }
+
+      loginBtn.addEventListener("click", () => {
+        const phone = phoneInput.value.trim();
+
+        // ตรวจสอบเบอร์มือถือ (10 หลัก เริ่มด้วย 0)
+        if (!/^0\d{9}$/.test(phone)) {
+          alert("กรุณากรอกเบอร์มือถือให้ถูกต้อง");
+          return;
+        }
+
+        // เก็บเบอร์มือถือ
+        localStorage.setItem("currentPhone", phone);
+
+        // ไปหน้าสะสมแสตมป์
+        window.location.href = "stamp.html";
+      });
+
+      // ⏎ กด Enter เพื่อยืนยัน
+      phoneInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          loginBtn.click();
+        }
+      });
+    </script>
+  </body>
+</html>
